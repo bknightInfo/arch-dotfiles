@@ -63,24 +63,18 @@ cp -f custom/lucid-startup.lua ~/.local/share/dotfiles/.config/hypr/
 cp -f custom/keybinds.json ~/.local/share/dotfiles/.config/lucid/
 cp -f custom/prefs.json ~/.local/share/dotfiles/.config/quickshell/lucidprefs/
 
-./scripts/clean-dead-symlinks.sh --delete
-
 info "create symbolic links!..."
 stow --adopt -d ~/.local/share/dotfiles/ -t ~/ .
 
 #media
 info "installing media application..."
 sudo pacman -S --needed handbrake mpv celluloid qt5-wayland
-git clone https://aur.archlinux.org/makemkv.git
-cd makemkv
-makepkg -si
-cd ..
+git clone https://aur.archlinux.org/makemkv.git && cd makemkv  && makepkg -si && cd ..
 rm -rf makemkv
 sudo modprobe sg
 
 #misc
 info "installing misc applications..."
-sudo pacman -S --needed stow
 paru -S --needed onlyoffice-bin brave-origin-bin
 
 #zsh
@@ -91,9 +85,9 @@ sudo pacman -Rns fish
 chsh -s /usr/bin/zsh
 
 info "installing dev apps..."
-sudo pacman -S --needed neovim yazi zed
+sudo pacman -S --needed neovim zed
 paru -S --needed github-desktop-bin
 
 #greetd
-info "installing greet config..."
+info "installing greet autologin config..."
 sudo ./scripts/greetd.sh
