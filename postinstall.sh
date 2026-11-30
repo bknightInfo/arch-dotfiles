@@ -15,7 +15,6 @@ success() { echo -e "${GREEN}[SUCCESS]${NC} $1"; }
 warn() { echo -e "${YELLOW}[WARN]${NC} $1"; }
 error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
 
-# Update system first
 info "Updating system..."
 sudo pacman -Syu --noconfirm
 
@@ -66,18 +65,15 @@ cp -f custom/prefs.json ~/.local/share/dotfiles/.config/quickshell/lucidprefs/
 info "create symbolic links!..."
 stow --adopt -d ~/.local/share/dotfiles/ -t ~/ .
 
-#media
 info "installing media application..."
 sudo pacman -S --needed handbrake mpv celluloid qt5-wayland
 git clone https://aur.archlinux.org/makemkv.git && cd makemkv  && makepkg -si && cd ..
 rm -rf makemkv
 sudo modprobe sg
 
-#misc
 info "installing misc applications..."
 paru -S --needed onlyoffice-bin brave-origin-bin
 
-#zsh
 info "installing zsh config..."
 sudo pacman -S --needed bat eza zoxide zsh fnm fzf
 ln -s ~/.config/zshrc/.zshrc ~/.
@@ -85,9 +81,11 @@ sudo pacman -Rns fish
 chsh -s /usr/bin/zsh
 
 info "installing dev apps..."
-sudo pacman -S --needed neovim zed
+sudo pacman -S --needed micro zed
 paru -S --needed github-desktop-bin
 
-#greetd
+info "remove orphans packages..."
+sudo pacman -Rns $(pacman -Qtdq)
+
 info "installing greet autologin config..."
 sudo ./scripts/greetd.sh

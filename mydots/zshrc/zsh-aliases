@@ -104,6 +104,9 @@ alias vim="nvim"
 # short cut for yazi file manager
 alias lf="yazi"
 
+#  setup makemkv
+alias mkv="sudo modprobe sg"
+
 # docker
 alias docker-start="systemctl --user start docker-desktop"
 alias docker-stop="systemctl --user stop docker-desktop"
