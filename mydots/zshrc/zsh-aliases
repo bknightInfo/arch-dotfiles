@@ -97,12 +97,9 @@ alias proj='cd ~/Projects'
 alias sapps='cd /usr/share/applications'
 alias lapps='cd ~/.local/share/applications'
 
-#shortcuts for neovim
-alias v="nvim"
-alias vim="nvim"
-
-# short cut for yazi file manager
-alias lf="yazi"
+#shortcuts for hhh
+alias v="hhh"
+alias vim="hhh"
 
 #  setup makemkv
 alias mkv="sudo modprobe sg"

@@ -81,7 +81,7 @@ sudo pacman -Rns fish
 chsh -s /usr/bin/zsh
 
 info "installing dev apps..."
-sudo pacman -S --needed micro zed
+sudo pacman -S --needed ttt zed
 paru -S --needed github-desktop-bin
 
 info "remove orphans packages..."
