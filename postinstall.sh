@@ -72,7 +72,7 @@ rm -rf makemkv
 sudo modprobe sg
 
 info "installing misc applications..."
-paru -S --needed onlyoffice-bin brave-origin-bin
+paru -S --needed onlyoffice-bin brave-origin-bin ttf-ms-fonts
 
 info "installing zsh config..."
 sudo pacman -S --needed bat eza zoxide zsh fnm fzf
@@ -82,7 +82,7 @@ chsh -s /usr/bin/zsh
 
 info "installing dev apps..."
 sudo pacman -S --needed zed
-paru -S --needed github-desktop-bin ttt
+paru -S --needed github-desktop-bin ttt-bin
 
 info "remove orphans packages..."
 sudo pacman -Rns $(pacman -Qtdq)
